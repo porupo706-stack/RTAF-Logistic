@@ -25,6 +25,10 @@ var CONFIG = {
   //          และรัน rebuildAllQRCodes() หนึ่งครั้ง (ลิงก์ /exec เดิมต้องยังคงอยู่ ห้ามลบ deployment)
   WEB_APP_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
 
+  // [ทางเลือก] ลิงก์ที่ใช้เฉพาะสร้าง QR Code ถ้าเว้นว่างไว้ จะใช้ WEB_APP_URL
+  //          (ถ้าตั้ง WEB_APP_URL เป็นลิงก์หน้าครอบแล้ว ไม่ต้องกรอกช่องนี้)
+  QR_BASE_URL: '',
+
   // [CHANGE] ลิงก์รูปโลโก้หน่วยงาน (ต้องเข้าถึงได้ตลอด)
   LOGO_URL: 'https://YOUR-DOMAIN/path/to/logo.png',
 
@@ -474,7 +478,7 @@ function addNewItem(sheetName, id, name, location, qty, manufactureDate, regNum,
   if (C.unit >= 0) sheet.getRange(newRow, C.unit + 1).setValue(unit ? unit.toString().trim() : "");
   sheet.getRange(newRow, C.loc + 1).setValue(location);
   sheet.getRange(newRow, C.qty + 1).setValue(qty);
-  var scriptUrl = CONFIG.WEB_APP_URL;
+  var scriptUrl = CONFIG.QR_BASE_URL || CONFIG.WEB_APP_URL;
   sheet.getRange(newRow, C.qr + 1).setFormula(
     '=IMAGE("https://quickchart.io/qr?text=" & ENCODEURL("' + scriptUrl + '?id=" & B' + newRow + ') & "&size=1000")'
   );
@@ -917,7 +921,7 @@ function getHistoryByRange(dateFromStr, dateToStr) {
 }
 
 function rebuildAllQRCodes() {
-  var scriptUrl = CONFIG.WEB_APP_URL;
+  var scriptUrl = CONFIG.QR_BASE_URL || CONFIG.WEB_APP_URL;
   var sheetNames = CONFIG.INVENTORY_SHEETS;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   for (var s = 0; s < sheetNames.length; s++) {
