@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบจัดการคลังพัสดุ</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff}
+  iframe{border:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+<iframe id="app" allow="camera; microphone; fullscreen"></iframe>
+<script>
+  // ★ แก้ตรงนี้: ใส่ URL /exec จริงของ Web app (ห้าม commit ค่าจริงลง repo สาธารณะ)
+  const BASE = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+  // ส่งพารามิเตอร์ ?id=... ต่อไปให้ระบบ เพื่อให้ QR Code ทำงานเหมือนเดิม
+  document.getElementById('app').src = BASE + location.search;
+</script>
+</body>
+</html>
