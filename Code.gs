@@ -19,6 +19,10 @@ var CONFIG = {
 
   // [CHANGE] Web app URL (ลงท้าย /exec) ที่ได้จากการ Deploy ของคุณ แทน YOUR_DEPLOYMENT_ID
   //          ใช้สร้าง QR Code และปุ่มเปิดระบบเต็มหน้าจอ
+  //          (ทางเลือก) ถ้าต้องการซ่อนแถบ "แอปพลิเคชันนี้สร้างโดยผู้ใช้ Google Apps Script"
+  //          ให้ทำหน้าครอบบน GitHub Pages ตาม README ขั้นที่ 10 แล้วเปลี่ยนค่านี้เป็นลิงก์หน้าครอบ
+  //          เช่น 'https://YOUR-USER.github.io/YOUR-REPO/' จากนั้น Deploy เป็น New version
+  //          และรัน rebuildAllQRCodes() หนึ่งครั้ง (ลิงก์ /exec เดิมต้องยังคงอยู่ ห้ามลบ deployment)
   WEB_APP_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
 
   // [CHANGE] ลิงก์รูปโลโก้หน่วยงาน (ต้องเข้าถึงได้ตลอด)
